@@ -193,47 +193,85 @@ section{padding:100px 0}
 .scroll-block.is-active { opacity: 1; }
 
 /* ==========================================================================
-   NEW 3D COVERFLOW PORTFOLIO CARDS
+   LANDSCAPE CAROUSEL PORTFOLIO SECTION
    ========================================================================== */
-.work-section { padding: 0; position: relative; }
-.work-pin-wrap { position: relative; }
-.work-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
-.work-head-horizontal {
-  padding: 0 24px; max-width: 1100px; margin: 0 auto; width: 100%;
-  margin-bottom: 40px; display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; flex-wrap: wrap;
+.work-section { padding: 100px 0; position: relative; overflow: hidden; }
+.work-head-center {
+  text-align: center;
+  margin: 0 auto 48px;
+  max-width: 640px;
 }
-.work-head-horizontal .sh { margin-bottom: 0; }
-.work-count { display: flex; flex-direction: column; align-items: flex-end; line-height: 1; border-left: 1px solid var(--stroke); padding-left: 24px; }
-.work-count strong { font: 700 2.4rem "Space Grotesk"; color: var(--accent); letter-spacing: -.03em; }
-.work-count span { font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+.work-head-center h2::after { left: 50%; transform: translateX(-50%); }
 
-/* The 3D Scroll Track */
-.project-track {
-  display: flex;
-  gap: 40px;
-  padding: 0 50px; /* Extra padding to push cards to center */
-  will-change: transform;
-  transform-style: preserve-3d;
-  perspective: 1500px;
-}
-
-/* The Card Design */
-.proj-card {
-  flex: 0 0 320px; /* Taller card width */
-  height: 480px; /* Fixed height for aspect ratio */
+.work-carousel {
   position: relative;
-  border-radius: 24px;
-  overflow: hidden;
-  background: #111;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-  transition: transform 0.2s ease-out, opacity 0.4s ease, box-shadow 0.4s ease;
-  will-change: transform;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.work-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 42vw, 430px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  touch-action: pan-y;
 }
 
-/* The Image inside the card */
-.proj-media {
+/* Landscape Card Design */
+.proj-card {
   position: absolute;
-  inset: 0;
+  left: 50%;
+  top: 50%;
+  width: min(700px, 72vw);
+  height: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #111824;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%) scale(0.72);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: transform 0.55s var(--ease), opacity 0.45s var(--ease), filter 0.55s var(--ease), box-shadow 0.55s var(--ease);
+  will-change: transform, opacity;
+}
+.proj-card.is-active {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  z-index: 5;
+  pointer-events: auto;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.48);
+}
+.proj-card.is-prev {
+  transform: translate(calc(-50% - 28%), -50%) scale(0.82);
+  opacity: 0.92;
+  z-index: 3;
+  pointer-events: auto;
+  cursor: pointer;
+  filter: brightness(0.58) saturate(0.85);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+}
+.proj-card.is-next {
+  transform: translate(calc(-50% + 28%), -50%) scale(0.82);
+  opacity: 0.92;
+  z-index: 3;
+  pointer-events: auto;
+  cursor: pointer;
+  filter: brightness(0.58) saturate(0.85);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+}
+.proj-card.is-prev:hover,
+.proj-card.is-next:hover {
+  filter: brightness(0.75) saturate(0.95);
+}
+
+/* Card Media */
+.proj-media {
+  position: relative;
   width: 100%;
   height: 100%;
 }
@@ -241,59 +279,239 @@ section{padding:100px 0}
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 1s var(--ease);
+  display: block;
+  transition: transform 0.9s var(--ease);
 }
-.proj-card:hover .proj-media img {
-  transform: scale(1.08);
+.proj-card.is-active:hover .proj-media img {
+  transform: scale(1.04);
 }
 
-/* The Overlay Content */
-.proj-overlay {
+/* Top Badge Bar */
+.proj-meta-overlay {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(11,21,38,1) 0%, rgba(11,21,38,0.8) 30%, rgba(11,21,38,0) 100%);
+  top: 20px;
+  left: 24px;
+  right: 24px;
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 24px;
-  z-index: 2;
-  opacity: 0; /* Hidden by default */
-  transform: translateY(20px);
+  justify-content: space-between;
+  align-items: center;
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(-8px);
   transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+  pointer-events: none;
 }
-
-/* Show overlay only on the CENTERED (active) card */
-.proj-card.active .proj-overlay {
+.proj-card.is-active .proj-meta-overlay {
   opacity: 1;
   transform: translateY(0);
 }
+.proj-type-overlay {
+  font: 600 .68rem "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: #17120E;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 5px 12px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+.proj-num-overlay {
+  font: 600 .72rem "Space Grotesk", sans-serif;
+  letter-spacing: .08em;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(11, 21, 38, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
 
-.proj-meta-overlay { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-.proj-type-overlay { font: 600 .65rem "Space Grotesk"; text-transform: uppercase; letter-spacing: .1em; color: var(--text); background: #fff; padding: 4px 10px; border-radius: 6px; }
-.proj-num-overlay { font: 700 .7rem "Space Grotesk"; color: rgba(255,255,255,0.6); }
-
-.proj-title { font-size: 1.5rem; font-weight: 600; letter-spacing: -.02em; margin-bottom: 6px; line-height: 1.1; color: #fff; }
-.proj-desc { color: rgba(255,255,255,0.7); font-size: .85rem; line-height: 1.5; margin-bottom: 16px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-
-.proj-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
-.proj-tech span { font: 600 .65rem "Space Grotesk"; color: #fff; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 6px; backdrop-filter: blur(4px); }
-
-.proj-foot { display: flex; gap: 10px; margin-top: auto; }
-.proj-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: .8rem; font-weight: 600; padding: 12px 20px; border-radius: 12px; transition: .3s var(--ease); flex: 1; }
+/* Bottom Landscape Overlay Content */
+.proj-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(9, 14, 24, 0.95) 0%,
+    rgba(9, 14, 24, 0.72) 38%,
+    rgba(9, 14, 24, 0.18) 68%,
+    rgba(9, 14, 24, 0.12) 100%
+  );
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 28px;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+}
+.proj-card.is-active .proj-overlay {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.proj-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.proj-title {
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  margin-bottom: 6px;
+  line-height: 1.15;
+  color: #fff;
+}
+.proj-desc {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: .88rem;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  max-width: 52ch;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.proj-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.proj-tech span {
+  font: 600 .66rem "Space Grotesk", sans-serif;
+  color: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 4px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+.proj-foot {
+  display: flex;
+  gap: 10px;
+  flex: 0 0 auto;
+  align-items: center;
+}
+.proj-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: .82rem;
+  font-weight: 600;
+  padding: 11px 18px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: transform 0.3s var(--ease), background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
 .proj-link svg { width: 14px; height: 14px; }
-.proj-link.primary { background: #fff; color: #000; }
-.proj-link.primary:hover { background: var(--accent); color: #fff; }
-.proj-link.ghost { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px); }
-.proj-link.ghost:hover { background: rgba(255,255,255,0.2); }
+.proj-link.primary { background: #fff; color: #17120E; }
+.proj-link.primary:hover { background: var(--accent); color: var(--on); transform: translateY(-2px); }
+.proj-link.ghost { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); backdrop-filter: blur(10px); }
+.proj-link.ghost:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-2px); }
 
-/* Empty Card */
-.proj-empty { background: #1a1a1a; border: 2px dashed rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; }
-.proj-empty-inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 30px; }
-.proj-empty-icon { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,0.1); color: #fff; margin-bottom: 4px; }
+/* Empty / Coming Soon Landscape Card */
+.proj-empty {
+  background: radial-gradient(circle at 50% 25%, rgba(var(--ar), 0.18), rgba(14, 21, 34, 0.96) 72%);
+  border: 1.5px dashed rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.proj-empty-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 32px;
+  max-width: 440px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+}
+.proj-empty.is-active .proj-empty-inner {
+  opacity: 1;
+  pointer-events: auto;
+}
+.proj-empty-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  margin-bottom: 4px;
+}
 .proj-empty-icon svg { width: 24px; height: 24px; }
-.proj-empty-inner h3 { font-size: 1.2rem; color: #fff; }
-.proj-empty-inner p { font-size: .85rem; color: rgba(255,255,255,0.5); margin-bottom: 12px; }
-.proj-empty-inner .btn { padding: 10px 22px; font-size: .8rem; background: #fff; color: #000; border: none; }
+.proj-empty-inner h3 { font-size: 1.4rem; color: #fff; }
+.proj-empty-inner p { font-size: .9rem; color: rgba(255, 255, 255, 0.68); margin-bottom: 8px; }
+.proj-empty-inner .btn { padding: 11px 24px; font-size: .84rem; background: #fff; color: #17120E; border: none; }
+.proj-empty-inner .btn:hover { background: var(--accent); color: var(--on); }
+
+/* Circular Navigation Arrows on Center Card Edges */
+.work-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.96);
+  color: #17120E;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  transition: transform 0.3s var(--ease), background 0.3s var(--ease), color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.work-nav svg { width: 20px; height: 20px; }
+.work-prev { left: calc(50% - min(350px, 36vw) - 24px); }
+.work-next { right: calc(50% - min(350px, 36vw) - 24px); }
+.work-nav:hover {
+  transform: translateY(-50%) scale(1.08);
+  background: var(--accent);
+  color: var(--on);
+  box-shadow: 0 14px 34px rgba(var(--ar), 0.42);
+}
+
+/* Pagination Dots */
+.work-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+.work-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--muted);
+  background: transparent;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease), background 0.3s var(--ease), border-color 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+.work-dot:hover {
+  opacity: 1;
+  border-color: var(--accent);
+}
+.work-dot.is-active {
+  background: var(--text);
+  border-color: var(--text);
+  opacity: 1;
+  transform: scale(1.2);
+}
 
 /* ==========================================================================
    CERTIFICATES STACK
@@ -429,7 +647,7 @@ footer{border-top:1px solid var(--stroke);padding:36px 0;margin-top:40px;font-si
   .sg-fill{width:var(--pct)!important}
   .swap-img { transform: none !important; opacity: 0; }
   .swap-img.active { opacity: 1; }
-  .proj-card { opacity: 1 !important; transform: none !important; }
+  .proj-card.is-active { opacity: 1 !important; transform: translate(-50%, -50%) scale(1) !important; }
   .fly-icon { animation: none !important; opacity: 1 !important; transform: none !important; }
   .hero.is-scrolled .hero-copy, .hero.is-scrolled .hero-portrait { opacity: 1 !important; transform: none !important; }
   .hero-socials-vertical a { opacity: 1 !important; transform: none !important; animation: none !important; }
@@ -459,11 +677,13 @@ img,svg{max-width:100%}
   .scroll-col { padding-bottom: 0; }
   .scroll-block { min-height: auto; margin-bottom: 40px; opacity: 1; }
   
-  .work-pin-wrap { height: auto; padding: 100px 0; }
-  .work-sticky { position: relative; height: auto; overflow: visible; }
-  .project-track { flex-direction: column; padding: 0 24px; transform: none !important; perspective: none; gap: 24px; }
-  .proj-card { flex: auto; width: 100%; height: 450px; transform: none !important; opacity: 1 !important; }
-  .proj-card .proj-overlay { opacity: 1; transform: none; }
+  .work-stage { height: clamp(280px, 50vw, 390px); }
+  .proj-card { width: min(620px, 78vw); }
+  .proj-card.is-prev { transform: translate(calc(-50% - 20%), -50%) scale(0.84); }
+  .proj-card.is-next { transform: translate(calc(-50% + 20%), -50%) scale(0.84); }
+  .work-prev { left: calc(50% - min(310px, 39vw) - 22px); }
+  .work-next { right: calc(50% - min(310px, 39vw) - 22px); }
+  .proj-overlay { flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px 22px; }
   
   .cert-stack-container { height: auto; padding: 20px 0; }
   .cert-stack { width: 100%; max-width: 320px; height: 380px; display: flex; flex-direction: column; gap: 20px; }
@@ -506,10 +726,23 @@ img,svg{max-width:100%}
   .hero-img{width:100%;max-width:380px;height:auto;position:relative;z-index:1}
   .mt{gap:34px}.mt span{gap:34px;font-size:.78rem}
   .sh{margin-bottom:32px}
-  .work-head-horizontal{flex-direction:column;align-items:flex-start;gap:16px;padding:0 18px}
-  .work-count{flex-direction:row;align-items:baseline;gap:8px;border-left:0;padding-left:0}
-  .work-count strong{font-size:1.8rem}
-  .work-count span{margin-top:0}
+  .work-section { padding: 64px 0; }
+  .work-head-center { margin-bottom: 30px; padding: 0 18px; }
+  .work-carousel { padding: 0 14px; }
+  .work-stage { height: 290px; }
+  .proj-card { width: calc(100% - 36px); border-radius: 18px; }
+  .proj-card.is-prev { transform: translate(calc(-50% - 10%), -50%) scale(0.88); }
+  .proj-card.is-next { transform: translate(calc(-50% + 10%), -50%) scale(0.88); }
+  .work-nav { width: 38px; height: 38px; }
+  .work-nav svg { width: 17px; height: 17px; }
+  .work-prev { left: 2px; }
+  .work-next { right: 2px; }
+  .proj-meta-overlay { top: 14px; left: 16px; right: 16px; }
+  .proj-overlay { padding: 16px 18px; gap: 10px; }
+  .proj-desc { font-size: .8rem; margin-bottom: 8px; -webkit-line-clamp: 2; }
+  .proj-tech span { font-size: .62rem; padding: 3px 8px; }
+  .proj-link { padding: 9px 14px; font-size: .76rem; }
+  .work-dots { margin-top: 20px; gap: 8px; }
   .exp-timeline{padding-left:28px}
   .exp-timeline::before{left:8px}
   .exp-item{padding:18px}
@@ -635,281 +868,299 @@ img,svg{max-width:100%}
 </div></section>
 
 <!-- ==========================================================================
-     3D COVERFLOW PORTFOLIO SECTION
+     LANDSCAPE CAROUSEL PORTFOLIO SECTION
      ========================================================================== -->
 <section id="work" class="work-section">
-  
-  <div class="work-pin-wrap">
-    <div class="work-sticky">
-      
-      <div class="work-head-horizontal">
-        <div class="sh">
-          <span class="eb">Portfolio</span>
-          <h2>Recent projects</h2>
-          <p>A clean selection of my work. Scroll down to explore.</p>
-        </div>
-        <div class="work-count">
-          <strong data-count="10" data-suffix="" data-pad="2">00</strong>
-          <span>Projects shipped</span>
-        </div>
-      </div>
+  <div class="sh rv work-head-center">
+    <span class="eb">Portfolio</span>
+    <h2>Recent projects</h2>
+    <p>A clean selection of my work across web, AI, and IoT.</p>
+  </div>
 
-      <div class="project-track" id="projectTrack">
-        
-        <!-- Project 01 -->
-        <article class="proj-card">
-          <div class="proj-media">
-            <img src="images/project-website.jpg" alt="Architecture Website" loading="lazy">
-            <div class="proj-overlay">
-              <div class="proj-meta-overlay">
-                <span class="proj-type-overlay">Web App</span>
-                <span class="proj-num-overlay">01</span>
-              </div>
+  <div class="work-carousel rv" id="workCarousel" tabindex="0" aria-roledescription="carousel" aria-label="Recent projects">
+    <div class="work-stage" id="projectTrack">
+
+      <!-- Project 01 -->
+      <article class="proj-card is-active">
+        <div class="proj-media">
+          <img src="images/project-website.jpg" alt="Architecture Website" loading="lazy">
+          <div class="proj-meta-overlay">
+            <span class="proj-type-overlay">Web App</span>
+            <span class="proj-num-overlay">01 / 11</span>
+          </div>
+          <div class="proj-overlay">
+            <div class="proj-info">
               <h3 class="proj-title">Architecture Website</h3>
               <p class="proj-desc">Full-stack platform with a PostgreSQL database for architectural posts, visitor feedback, media, and events.</p>
               <div class="proj-tech"><span>React</span><span>Node.js</span><span>PostgreSQL</span></div>
-              <div class="proj-foot">
-                <a href="#" target="_blank" rel="noopener" class="proj-link primary">Live Demo
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-                <a href="#" target="_blank" rel="noopener" class="proj-link ghost">Code
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
+            </div>
+            <div class="proj-foot">
+              <a href="#" target="_blank" rel="noopener" class="proj-link primary">Live Demo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#" target="_blank" rel="noopener" class="proj-link ghost">Code
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              </a>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- Project 02 -->
-        <article class="proj-card">
-          <div class="proj-media">
-            <img src="images/project-incubator.jpg" alt="Automated Incubator" loading="lazy">
-            <div class="proj-overlay">
-              <div class="proj-meta-overlay">
-                <span class="proj-type-overlay">IoT</span>
-                <span class="proj-num-overlay">02</span>
-              </div>
+      <!-- Project 02 -->
+      <article class="proj-card">
+        <div class="proj-media">
+          <img src="images/project-incubator.jpg" alt="Automated Incubator" loading="lazy">
+          <div class="proj-meta-overlay">
+            <span class="proj-type-overlay">IoT</span>
+            <span class="proj-num-overlay">02 / 11</span>
+          </div>
+          <div class="proj-overlay">
+            <div class="proj-info">
               <h3 class="proj-title">Automated Incubator</h3>
               <p class="proj-desc">An IoT incubator with automated temperature and humidity control, exhibited at the Rwanda Agri Show.</p>
               <div class="proj-tech"><span>IoT</span><span>Sensors</span><span>Arduino</span></div>
-              <div class="proj-foot">
-                <a href="#" target="_blank" rel="noopener" class="proj-link primary">Live Demo
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-                <a href="#" target="_blank" rel="noopener" class="proj-link ghost">Code
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
+            </div>
+            <div class="proj-foot">
+              <a href="#" target="_blank" rel="noopener" class="proj-link primary">Live Demo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#" target="_blank" rel="noopener" class="proj-link ghost">Code
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              </a>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- Project 03 -->
-        <article class="proj-card">
-          <div class="proj-media">
-            <img src="images/project-3.jpg" alt="Data Dashboard" loading="lazy">
-            <div class="proj-overlay">
-              <div class="proj-meta-overlay">
-                <span class="proj-type-overlay">Data</span>
-                <span class="proj-num-overlay">03</span>
-              </div>
+      <!-- Project 03 -->
+      <article class="proj-card">
+        <div class="proj-media">
+          <img src="images/project-3.jpg" alt="Data Dashboard" loading="lazy">
+          <div class="proj-meta-overlay">
+            <span class="proj-type-overlay">Data</span>
+            <span class="proj-num-overlay">03 / 11</span>
+          </div>
+          <div class="proj-overlay">
+            <div class="proj-info">
               <h3 class="proj-title">Data Dashboard</h3>
               <p class="proj-desc">Interactive dashboard for visualizing agricultural data trends and crop yields.</p>
               <div class="proj-tech"><span>Python</span><span>Pandas</span><span>Plotly</span></div>
-              <div class="proj-foot">
-                <a href="#" target="_blank" rel="noopener" class="proj-link primary">Live Demo
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-                <a href="#" target="_blank" rel="noopener" class="proj-link ghost">Code
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
+            </div>
+            <div class="proj-foot">
+              <a href="#" target="_blank" rel="noopener" class="proj-link primary">Live Demo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#" target="_blank" rel="noopener" class="proj-link ghost">Code
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              </a>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- Project 04 -->
-        <article class="proj-card">
-          <div class="proj-media">
-            <img src="images/project-4.jpg" alt="Kinyarwanda Translator" loading="lazy">
-            <div class="proj-overlay">
-              <div class="proj-meta-overlay">
-                <span class="proj-type-overlay">Web App</span>
-                <span class="proj-num-overlay">04</span>
-              </div>
+      <!-- Project 04 -->
+      <article class="proj-card">
+        <div class="proj-media">
+          <img src="images/project-4.webp" alt="Kinyarwanda Translator" loading="lazy">
+          <div class="proj-meta-overlay">
+            <span class="proj-type-overlay">Web App</span>
+            <span class="proj-num-overlay">04 / 11</span>
+          </div>
+          <div class="proj-overlay">
+            <div class="proj-info">
               <h3 class="proj-title">Kinyarwanda Translator</h3>
               <p class="proj-desc">A translation tool focused on accurate Kinyarwanda to English document conversion.</p>
               <div class="proj-tech"><span>JavaScript</span><span>API</span><span>HTML/CSS</span></div>
-              <div class="proj-foot">
-                <a href="#" target="_blank" rel="noopener" class="proj-link primary">Live Demo
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-                <a href="#" target="_blank" rel="noopener" class="proj-link ghost">Code
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
+            </div>
+            <div class="proj-foot">
+              <a href="#" target="_blank" rel="noopener" class="proj-link primary">Live Demo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#" target="_blank" rel="noopener" class="proj-link ghost">Code
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              </a>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- Project 05 -->
-        <article class="proj-card">
-          <div class="proj-media">
-            <img src="images/project-5.jpg" alt="Smart Irrigation" loading="lazy">
-            <div class="proj-overlay">
-              <div class="proj-meta-overlay">
-                <span class="proj-type-overlay">IoT</span>
-                <span class="proj-num-overlay">05</span>
-              </div>
+      <!-- Project 05 -->
+      <article class="proj-card">
+        <div class="proj-media">
+          <img src="images/project-5.jpg" alt="Smart Irrigation" loading="lazy">
+          <div class="proj-meta-overlay">
+            <span class="proj-type-overlay">IoT</span>
+            <span class="proj-num-overlay">05 / 11</span>
+          </div>
+          <div class="proj-overlay">
+            <div class="proj-info">
               <h3 class="proj-title">Smart Irrigation</h3>
               <p class="proj-desc">IoT-based irrigation system that monitors soil moisture and automates watering schedules.</p>
               <div class="proj-tech"><span>Arduino</span><span>IoT</span><span>Sensors</span></div>
-              <div class="proj-foot">
-                <a href="#" target="_blank" rel="noopener" class="proj-link primary">Live Demo
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-                <a href="#" target="_blank" rel="noopener" class="proj-link ghost">Code
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
+            </div>
+            <div class="proj-foot">
+              <a href="#" target="_blank" rel="noopener" class="proj-link primary">Live Demo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#" target="_blank" rel="noopener" class="proj-link ghost">Code
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              </a>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- Project 06 -->
-        <article class="proj-card">
-          <div class="proj-media">
-            <img src="images/project-6.jpg" alt="Crop Disease Detector" loading="lazy">
-            <div class="proj-overlay">
-              <div class="proj-meta-overlay">
-                <span class="proj-type-overlay">AI</span>
-                <span class="proj-num-overlay">06</span>
-              </div>
+      <!-- Project 06 -->
+      <article class="proj-card">
+        <div class="proj-media">
+          <img src="images/project-6.jpg" alt="Crop Disease Detector" loading="lazy">
+          <div class="proj-meta-overlay">
+            <span class="proj-type-overlay">AI</span>
+            <span class="proj-num-overlay">06 / 11</span>
+          </div>
+          <div class="proj-overlay">
+            <div class="proj-info">
               <h3 class="proj-title">Crop Disease Detector</h3>
               <p class="proj-desc">Machine learning model that identifies crop diseases from uploaded leaf images.</p>
               <div class="proj-tech"><span>Python</span><span>TensorFlow</span><span>OpenCV</span></div>
-              <div class="proj-foot">
-                <a href="#" target="_blank" rel="noopener" class="proj-link primary">Live Demo
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-                <a href="#" target="_blank" rel="noopener" class="proj-link ghost">Code
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
+            </div>
+            <div class="proj-foot">
+              <a href="#" target="_blank" rel="noopener" class="proj-link primary">Live Demo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#" target="_blank" rel="noopener" class="proj-link ghost">Code
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              </a>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- Project 07 -->
-        <article class="proj-card">
-          <div class="proj-media">
-            <img src="images/project-7.jpg" alt="Farm Management App" loading="lazy">
-            <div class="proj-overlay">
-              <div class="proj-meta-overlay">
-                <span class="proj-type-overlay">Mobile</span>
-                <span class="proj-num-overlay">07</span>
-              </div>
+      <!-- Project 07 -->
+      <article class="proj-card">
+        <div class="proj-media">
+          <img src="images/project-7.jpg" alt="Farm Management App" loading="lazy">
+          <div class="proj-meta-overlay">
+            <span class="proj-type-overlay">Mobile</span>
+            <span class="proj-num-overlay">07 / 11</span>
+          </div>
+          <div class="proj-overlay">
+            <div class="proj-info">
               <h3 class="proj-title">Farm Management App</h3>
               <p class="proj-desc">Mobile application for tracking farm inventory, expenses, and daily activities.</p>
               <div class="proj-tech"><span>React Native</span><span>Firebase</span></div>
-              <div class="proj-foot">
-                <a href="#" target="_blank" rel="noopener" class="proj-link primary">Live Demo
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-                <a href="#" target="_blank" rel="noopener" class="proj-link ghost">Code
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
+            </div>
+            <div class="proj-foot">
+              <a href="#" target="_blank" rel="noopener" class="proj-link primary">Live Demo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#" target="_blank" rel="noopener" class="proj-link ghost">Code
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              </a>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- Project 08 -->
-        <article class="proj-card">
-          <div class="proj-media">
-            <img src="images/project-8.jpg" alt="Weather Forecast Integration" loading="lazy">
-            <div class="proj-overlay">
-              <div class="proj-meta-overlay">
-                <span class="proj-type-overlay">API</span>
-                <span class="proj-num-overlay">08</span>
-              </div>
+      <!-- Project 08 -->
+      <article class="proj-card">
+        <div class="proj-media">
+          <img src="images/project-8.jpg" alt="Weather Forecast Integration" loading="lazy">
+          <div class="proj-meta-overlay">
+            <span class="proj-type-overlay">API</span>
+            <span class="proj-num-overlay">08 / 11</span>
+          </div>
+          <div class="proj-overlay">
+            <div class="proj-info">
               <h3 class="proj-title">Weather Forecast Integration</h3>
               <p class="proj-desc">A web widget that pulls live weather data to help farmers plan their planting and harvests.</p>
               <div class="proj-tech"><span>JavaScript</span><span>REST API</span></div>
-              <div class="proj-foot">
-                <a href="#" target="_blank" rel="noopener" class="proj-link primary">Live Demo
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-                <a href="#" target="_blank" rel="noopener" class="proj-link ghost">Code
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
+            </div>
+            <div class="proj-foot">
+              <a href="#" target="_blank" rel="noopener" class="proj-link primary">Live Demo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#" target="_blank" rel="noopener" class="proj-link ghost">Code
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              </a>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- Project 09 -->
-        <article class="proj-card">
-          <div class="proj-media">
-            <img src="images/project-9.jpg" alt="E-Learning Platform" loading="lazy">
-            <div class="proj-overlay">
-              <div class="proj-meta-overlay">
-                <span class="proj-type-overlay">Web App</span>
-                <span class="proj-num-overlay">09</span>
-              </div>
+      <!-- Project 09 -->
+      <article class="proj-card">
+        <div class="proj-media">
+          <img src="images/project-9.jpg" alt="E-Learning Platform" loading="lazy">
+          <div class="proj-meta-overlay">
+            <span class="proj-type-overlay">Web App</span>
+            <span class="proj-num-overlay">09 / 11</span>
+          </div>
+          <div class="proj-overlay">
+            <div class="proj-info">
               <h3 class="proj-title">E-Learning Platform</h3>
               <p class="proj-desc">A platform for sharing agricultural courses and tutorials with video lessons.</p>
               <div class="proj-tech"><span>React</span><span>MongoDB</span></div>
-              <div class="proj-foot">
-                <a href="#" target="_blank" rel="noopener" class="proj-link primary">Live Demo
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-                <a href="#" target="_blank" rel="noopener" class="proj-link ghost">Code
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
+            </div>
+            <div class="proj-foot">
+              <a href="#" target="_blank" rel="noopener" class="proj-link primary">Live Demo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#" target="_blank" rel="noopener" class="proj-link ghost">Code
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              </a>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- Project 10 -->
-        <article class="proj-card">
-          <div class="proj-media">
-            <img src="images/project-10.jpg" alt="Supply Chain Tracker" loading="lazy">
-            <div class="proj-overlay">
-              <div class="proj-meta-overlay">
-                <span class="proj-type-overlay">Blockchain</span>
-                <span class="proj-num-overlay">10</span>
-              </div>
+      <!-- Project 10 -->
+      <article class="proj-card">
+        <div class="proj-media">
+          <img src="images/project-10.webp" alt="Supply Chain Tracker" loading="lazy">
+          <div class="proj-meta-overlay">
+            <span class="proj-type-overlay">Blockchain</span>
+            <span class="proj-num-overlay">10 / 11</span>
+          </div>
+          <div class="proj-overlay">
+            <div class="proj-info">
               <h3 class="proj-title">Supply Chain Tracker</h3>
               <p class="proj-desc">Tracking agricultural products from farm to market using blockchain for transparency.</p>
               <div class="proj-tech"><span>Solidity</span><span>Web3.js</span></div>
-              <div class="proj-foot">
-                <a href="#" target="_blank" rel="noopener" class="proj-link primary">Live Demo
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-                <a href="#" target="_blank" rel="noopener" class="proj-link ghost">Code
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
+            </div>
+            <div class="proj-foot">
+              <a href="#" target="_blank" rel="noopener" class="proj-link primary">Live Demo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#" target="_blank" rel="noopener" class="proj-link ghost">Code
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              </a>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- Coming Soon -->
-        <article class="proj-card proj-empty">
-          <div class="proj-empty-inner">
-            <div class="proj-empty-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-            </div>
-            <h3>More coming soon</h3>
-            <p>New work in AI, IoT, and web development is currently in progress.</p>
-            <a href="#contact" class="btn g">Start a project →</a>
+      <!-- Coming Soon -->
+      <article class="proj-card proj-empty">
+        <div class="proj-empty-inner">
+          <div class="proj-empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           </div>
-        </article>
+          <h3>More coming soon</h3>
+          <p>New work in AI, IoT, and web development is currently in progress.</p>
+          <a href="#contact" class="btn g">Start a project →</a>
+        </div>
+      </article>
 
-      </div>
+      <button type="button" class="work-nav work-prev" id="workPrev" aria-label="Previous project">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button type="button" class="work-nav work-next" id="workNext" aria-label="Next project">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
     </div>
+
+    <div class="work-dots" id="workDots" aria-label="Project pagination"></div>
   </div>
 </section>
 
@@ -1378,91 +1629,116 @@ img,svg{max-width:100%}
   }
 
   /* ========================================================================
-     HORIZONTAL SCROLLING PORTFOLIO (3D COVERFLOW)
+     LANDSCAPE STACKED CAROUSEL PORTFOLIO
      ======================================================================== */
-  var workPinWrap = document.querySelector('.work-pin-wrap');
+  var workCarousel = document.getElementById('workCarousel');
   var projectTrack = document.getElementById('projectTrack');
-  var cards = document.querySelectorAll('.proj-card');
-  
-  if (workPinWrap && projectTrack && cards.length > 0 && window.innerWidth > 960) {
-    var ticking = false;
-    var maxTranslate = 0;
+  var cards = projectTrack ? Array.prototype.slice.call(projectTrack.querySelectorAll('.proj-card')) : [];
+  var prevBtn = document.getElementById('workPrev');
+  var nextBtn = document.getElementById('workNext');
+  var dotsWrap = document.getElementById('workDots');
 
-    function calculateDimensions() {
-      var trackWidth = projectTrack.scrollWidth;
-      maxTranslate = trackWidth - window.innerWidth + 100; // Add buffer for end padding
-      workPinWrap.style.height = trackWidth + 'px';
-    }
-    
-    function updateHorizontalScroll() {
-      var scrollY = window.pageYOffset || document.documentElement.scrollTop;
-      var sectionTop = workPinWrap.offsetTop;
-      var sectionHeight = workPinWrap.offsetHeight;
-      var windowHeight = window.innerHeight;
-      
-      var progress = (scrollY - sectionTop) / (sectionHeight - windowHeight);
-      progress = Math.max(0, Math.min(1, progress));
-      
-      var translateX = -progress * maxTranslate;
-      projectTrack.style.transform = 'translateX(' + translateX + 'px)';
+  if (workCarousel && projectTrack && cards.length > 0) {
+    var activeIndex = 0;
+    var dots = [];
 
-      // 3D Coverflow Effect Logic
-      var windowCenter = window.innerWidth / 2;
-      
-      cards.forEach(function(card) {
-        var rect = card.getBoundingClientRect();
-        var cardCenter = rect.left + rect.width / 2;
-        var distanceFromCenter = cardCenter - windowCenter;
-        
-        // Normalize distance (e.g. -1 to 1 based on half screen width)
-        var normalizedDist = Math.max(-1, Math.min(1, distanceFromCenter / windowCenter));
-        
-        // Calculate transforms
-        var rotateY = normalizedDist * -35; // Tilt left/right
-        var scale = 1 - Math.abs(normalizedDist) * 0.15; // Scale down slightly when further away
-        var translateZ = Math.abs(normalizedDist) * -100; // Push back
-        var opacity = 1 - Math.abs(normalizedDist) * 0.4; // Dim slightly
+    cards.forEach(function(_, idx) {
+      if (!dotsWrap) return;
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'work-dot' + (idx === 0 ? ' is-active' : '');
+      dot.setAttribute('aria-label', 'Go to project ' + (idx + 1));
+      dot.addEventListener('click', function() {
+        goToSlide(idx);
+      });
+      dotsWrap.appendChild(dot);
+      dots.push(dot);
+    });
 
-        card.style.transform = 'perspective(1000px) rotateY(' + rotateY + 'deg) scale(' + scale + ') translateZ(' + translateZ + 'px)';
-        card.style.opacity = opacity;
-        
-        // Toggle active class for the overlay text
-        if (Math.abs(normalizedDist) < 0.25) {
-          card.classList.add('active');
+    function renderCarousel() {
+      var total = cards.length;
+      var prevIndex = (activeIndex - 1 + total) % total;
+      var nextIndex = (activeIndex + 1) % total;
+
+      cards.forEach(function(card, idx) {
+        card.classList.remove('is-active', 'is-prev', 'is-next');
+        if (idx === activeIndex) {
+          card.classList.add('is-active');
+          card.setAttribute('aria-hidden', 'false');
+        } else if (idx === prevIndex) {
+          card.classList.add('is-prev');
+          card.setAttribute('aria-hidden', 'true');
+        } else if (idx === nextIndex) {
+          card.classList.add('is-next');
+          card.setAttribute('aria-hidden', 'true');
         } else {
-          card.classList.remove('active');
+          card.setAttribute('aria-hidden', 'true');
         }
       });
-      
-      ticking = false;
+
+      dots.forEach(function(dot, idx) {
+        dot.classList.toggle('is-active', idx === activeIndex);
+        dot.setAttribute('aria-pressed', idx === activeIndex ? 'true' : 'false');
+      });
     }
-    
-    calculateDimensions();
-    
-    window.addEventListener('scroll', function() {
-      if (!ticking) {
-        window.requestAnimationFrame(updateHorizontalScroll);
-        ticking = true;
+
+    function goToSlide(idx) {
+      var total = cards.length;
+      activeIndex = ((idx % total) + total) % total;
+      renderCarousel();
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function() {
+        goToSlide(activeIndex - 1);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function() {
+        goToSlide(activeIndex + 1);
+      });
+    }
+
+    cards.forEach(function(card, idx) {
+      card.addEventListener('click', function(e) {
+        if (idx !== activeIndex) {
+          e.preventDefault();
+          goToSlide(idx);
+        }
+      });
+    });
+
+    workCarousel.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goToSlide(activeIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goToSlide(activeIndex + 1);
+      }
+    });
+
+    var touchStartX = 0;
+    var touchStartY = 0;
+    projectTrack.addEventListener('touchstart', function(e) {
+      if (e.touches.length === 1) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
       }
     }, {passive: true});
-    
-    window.addEventListener('load', function() {
-      calculateDimensions();
-      updateHorizontalScroll();
-    });
-    
-    if (window.ResizeObserver) {
-      var ro = new ResizeObserver(function() {
-        calculateDimensions();
-        updateHorizontalScroll();
-      });
-      ro.observe(projectTrack);
-    }
-    
-    window.addEventListener('resize', function() {
-      calculateDimensions();
-      updateHorizontalScroll();
-    });
+
+    projectTrack.addEventListener('touchend', function(e) {
+      if (!touchStartX || e.changedTouches.length !== 1) return;
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      var dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        goToSlide(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+      }
+      touchStartX = 0;
+      touchStartY = 0;
+    }, {passive: true});
+
+    renderCarousel();
   }
 
   /* ========================================================================
