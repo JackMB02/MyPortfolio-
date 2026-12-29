@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Muhire Jacques | Agricultural Mechanization, AI and IoT</title>
+<link rel="icon" type="image/png" href="images/logo_light_version.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="images/logo_dark_version.png" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
@@ -33,7 +35,11 @@ section{padding:100px 0}
 .nav{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:100;border-bottom:1px solid transparent;transition:background .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease)}
 .nav.s{background:var(--navbg);backdrop-filter:blur(18px) saturate(160%);border-bottom-color:var(--stroke);box-shadow:0 4px 24px rgba(0,0,0,.04)}
 .nav-in{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:24px}
-.logo{font:700 1.35rem "Space Grotesk",sans-serif;letter-spacing:-.04em;white-space:nowrap;display:flex;align-items:center}
+.logo{font:700 1.35rem "Space Grotesk",sans-serif;letter-spacing:-.04em;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo-img{width:34px;height:34px;object-fit:contain;flex:0 0 auto;display:block}
+.logo-img-dark{display:none}
+:root[data-theme="dark"] .logo-img-light{display:none}
+:root[data-theme="dark"] .logo-img-dark{display:block}
 .logo .gt{color:var(--accent)}
 .links{display:flex;gap:30px;margin-left:auto}
 .links a{font-size:.88rem;color:var(--muted);font-weight:500;position:relative;padding:4px 0;transition:color .3s}
@@ -60,7 +66,7 @@ section{padding:100px 0}
 .burger.o span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger.o span:nth-child(2){opacity:0}.burger.o span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 /* ==========================================================================
-   HERO - PARALLAX DEPTH REVEAL (OPTION B)
+   HERO - PARALLAX DEPTH REVEAL + EXTERNAL PATTERN BG
    ========================================================================== */
 .hero{
   padding-top: 60px;
@@ -71,12 +77,39 @@ section{padding:100px 0}
   position: relative;
   overflow: hidden;
 }
+
+/* External pattern (images/hero_perttern.png), transparent + colorless */
+/* External pattern (images/hero_perttern.png), transparent + colorless */
+.hero-pattern{
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("images/hero_perttern.png");
+  background-repeat: repeat;
+  background-size: 420px auto;
+  background-position: center top;
+  /* make it colorless + subtle */
+  opacity: .2;
+  filter: grayscale(1) contrast(1.4) brightness(.85);
+  /* soft fade only at the edges — single mask, no composite */
+  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 40%, transparent 100%);
+  will-change: transform;
+}
+/* Dark mode: invert so the white/gray lines read on navy */
+:root[data-theme="dark"] .hero-pattern{
+  opacity: .2;
+  filter: grayscale(1) invert(1) contrast(1.2) brightness(.9);
+}
+
 .hg{
   display: flex;
   align-items: center;
   width: 100%;
   position: relative;
   justify-content: space-between;
+  z-index: 1;
 }
 
 .hero-copy {
@@ -116,7 +149,6 @@ section{padding:100px 0}
 }
 
 .hero-copy > *{opacity:0;transform:translateY(24px);animation:heroIn .9s var(--ease) forwards}
-.hero-copy .pill{animation-delay:.05s}
 .hero-copy h1{animation-delay:.15s}
 .hero-copy .typed{animation-delay:.3s}
 .hero-copy .desc{animation-delay:.45s}
@@ -189,18 +221,140 @@ section{padding:100px 0}
 .scroll-block.is-active { opacity: 1; }
 
 /* ==========================================================================
-   PORTFOLIO CAROUSEL — CLEAN IMAGE CARD (NO DARK FILTER)
+   ABOUT — PREMIUM ANIMATED STATS
+   ========================================================================== */
+.about-inline-stats{
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: 32px;
+  padding: 6px;
+  border-radius: 22px;
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  box-shadow: 0 14px 40px var(--shc);
+  overflow: hidden;
+  isolation: isolate;
+}
+.about-inline-stats::before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(var(--ar), .18),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity .5s var(--ease);
+  pointer-events: none;
+  z-index: 0;
+}
+.about-inline-stats:hover::before{ opacity: 1; }
+
+.a-stat{
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 22px 20px 20px;
+  border-radius: 16px;
+  transition: transform .45s var(--ease), background .35s var(--ease);
+  overflow: hidden;
+}
+.a-stat + .a-stat::before{
+  content:"";
+  position:absolute;
+  left:0; top:14px; bottom:14px;
+  width:1px;
+  background: linear-gradient(180deg, transparent, var(--stroke), transparent);
+}
+.a-stat:hover{
+  transform: translateY(-3px);
+  background: rgba(var(--ar), .05);
+}
+.a-stat-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  margin-bottom: 2px;
+}
+.a-stat-icon{
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(var(--ar), .1);
+  border: 1px solid rgba(var(--ar), .2);
+  color: var(--accent);
+  transition: transform .5s var(--ease), background .35s var(--ease), color .35s var(--ease);
+}
+.a-stat-icon svg{ width: 16px; height: 16px; }
+.a-stat:hover .a-stat-icon{
+  transform: translateY(-3px) rotate(-6deg) scale(1.06);
+  background: var(--grad);
+  color: var(--on);
+  border-color: transparent;
+}
+.a-stat-num{
+  font: 700 clamp(1.9rem, 3vw, 2.4rem) "Space Grotesk", sans-serif;
+  letter-spacing: -.04em;
+  line-height: 1;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+}
+.a-stat-num .suffix{
+  font-size: .55em;
+  font-weight: 600;
+  color: var(--accent);
+}
+.a-stat-label{
+  font-size: .68rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.a-stat-bar{
+  position: absolute;
+  left: 20px; right: 20px; bottom: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--stroke);
+  overflow: hidden;
+}
+.a-stat-bar::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent));
+  background-size: 200% 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1s var(--ease) .25s;
+  animation: statShimmer 3s linear infinite;
+}
+.about-inline-stats.in .a-stat-bar::after{ transform: scaleX(1); }
+@keyframes statShimmer{
+  0%{ background-position: 0% 0; }
+  100%{ background-position: 200% 0; }
+}
+
+/* ==========================================================================
+   PORTFOLIO CAROUSEL — CLEAN IMAGE CARD
    ========================================================================== */
 .work-section { padding: 100px 0; position: relative; overflow: hidden; }
 .work-head-center { text-align: center; margin: 0 auto 48px; max-width: 640px; }
 .work-head-center h2::after { left: 50%; transform: translateX(-50%); }
 
-.work-carousel {
-  position: relative;
-  max-width: 1060px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
+.work-carousel { position: relative; max-width: 1060px; margin: 0 auto; padding: 0 24px; }
 .work-stage {
   position: relative;
   width: 100%;
@@ -212,7 +366,6 @@ section{padding:100px 0}
   touch-action: pan-y;
 }
 
-/* Clean Card */
 .proj-card {
   position: absolute;
   left: 50%;
@@ -262,7 +415,6 @@ section{padding:100px 0}
   filter: brightness(0.72) saturate(0.92);
 }
 
-/* Card Media — full bleed, NO dark filter */
 .proj-media { position: relative; width: 100%; height: 100%; }
 .proj-media img {
   width: 100%; height: 100%;
@@ -272,7 +424,6 @@ section{padding:100px 0}
 }
 .proj-card.is-active:hover .proj-media img { transform: scale(1.04); }
 
-/* Top Row */
 .proj-top {
   position: absolute;
   top: 18px; left: 20px; right: 20px;
@@ -316,7 +467,6 @@ section{padding:100px 0}
 .proj-heart svg { width: 17px; height: 17px; }
 .proj-heart:hover { transform: scale(1.08); background: rgba(11, 21, 38, 0.55); }
 
-/* Bottom Minimal Overlay */
 .proj-bottom {
   position: absolute;
   left: 0; right: 0; bottom: 0;
@@ -390,7 +540,6 @@ section{padding:100px 0}
 .proj-see-more:hover .arrow { transform: translateY(-50%) translateX(3px); }
 .proj-see-more .arrow svg { width: 15px; height: 15px; }
 
-/* Project Description Modal */
 .proj-desc-panel {
   position: absolute;
   inset: 0;
@@ -446,11 +595,7 @@ section{padding:100px 0}
   line-height: 1.6;
   max-width: 52ch;
 }
-.proj-desc-tech {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
+.proj-desc-tech { display: flex; flex-wrap: wrap; gap: 6px; }
 .proj-desc-tech span {
   font: 600 .62rem "Space Grotesk", sans-serif;
   color: rgba(255, 255, 255, 0.92);
@@ -459,11 +604,7 @@ section{padding:100px 0}
   padding: 4px 9px;
   border-radius: 999px;
 }
-.proj-desc-links {
-  display: flex;
-  gap: 8px;
-  margin-top: 4px;
-}
+.proj-desc-links { display: flex; gap: 8px; margin-top: 4px; }
 .proj-link {
   display: inline-flex;
   align-items: center;
@@ -487,7 +628,6 @@ section{padding:100px 0}
 }
 .proj-link.ghost:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-2px); }
 
-/* Circular Navigation Arrows */
 .work-nav {
   position: absolute;
   top: 50%;
@@ -515,7 +655,6 @@ section{padding:100px 0}
   box-shadow: 0 14px 34px rgba(var(--ar), 0.42);
 }
 
-/* Pagination Dots */
 .work-dots {
   display: flex;
   justify-content: center;
@@ -684,6 +823,7 @@ footer{border-top:1px solid var(--stroke);padding:36px 0;margin-top:40px;font-si
   .fly-icon { animation: none !important; opacity: 1 !important; transform: none !important; }
   .hero-copy, .hr { transform: none !important; opacity: 1 !important; }
   .hero-socials-vertical a { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .hero-pattern { transform: none !important; }
 }
 
 /* RESPONSIVE */
@@ -704,6 +844,7 @@ img,svg{max-width:100%}
   .hero-socials-vertical { position: static; flex-direction: row; justify-content: center; margin-top: 30px; margin-bottom: 20px; }
   .sh{max-width:none}
   .hero{padding-top:80px;padding-bottom:60px;min-height:auto}
+  .hero-pattern{ background-size: 400px auto; opacity: .22; }
   
   .split-layout, .split-layout.reverse { grid-template-columns: 1fr; gap: 40px; direction: ltr; }
   .sticky-col { position: relative; top: 0; height: 400px; max-height: none; order: -1; }
@@ -745,7 +886,6 @@ img,svg{max-width:100%}
   .burger{display:flex;margin-left:0}
   .hero{padding-top:70px;padding-bottom:40px}
   .hero h1{font-size:clamp(2rem,10.5vw,3rem);margin:10px 0}
-  .pill{font-size:.72rem;padding:6px 13px;margin-bottom:5px}
   .typed{min-height:3.2em;font-size:1rem}
   .desc{font-size:.95rem;margin:16px 0 26px}
   .acts{flex-direction:column;align-items:stretch;gap:12px}
@@ -795,6 +935,15 @@ img,svg{max-width:100%}
   .cw p{font-size:.95rem;margin-bottom:26px}
   .fi{flex-direction:column;align-items:center;text-align:center;gap:8px}
   footer{padding:28px 0;margin-top:24px}
+  .logo-img{width:28px;height:28px}
+  .about-inline-stats{ padding: 4px; border-radius: 18px; }
+  .a-stat{ padding: 16px 12px 18px; }
+  .a-stat-icon{ width: 28px; height: 28px; border-radius: 8px; }
+  .a-stat-icon svg{ width: 14px; height: 14px; }
+  .a-stat-num{ font-size: clamp(1.4rem, 6vw, 1.8rem); }
+  .a-stat-label{ font-size: .58rem; letter-spacing: .1em; }
+  .a-stat-bar{ left: 12px; right: 12px; bottom: 8px; }
+  .hero-pattern{ background-size: 320px auto; opacity: .18; }
 }
 
 @media(max-width:400px){
@@ -805,7 +954,13 @@ img,svg{max-width:100%}
   .cw{padding:34px 16px}
   .cv-sidebar{flex-direction:column;align-items:stretch}
   .cv-sidebar .btn{margin-left:0;width:100%;margin-top:10px}
-  .about-inline-stats{flex-direction:column;gap:16px;align-items:center;text-align:center}
+  .about-inline-stats{ grid-template-columns: 1fr; gap: 4px; }
+  .a-stat + .a-stat::before{
+    left:14px; right:14px; top:0; bottom:auto;
+    width:auto; height:1px;
+    background: linear-gradient(90deg, transparent, var(--stroke), transparent);
+  }
+  .hero-pattern{ background-size: 260px auto; opacity: .15; }
 }
 </style>
 </head>
@@ -814,7 +969,11 @@ img,svg{max-width:100%}
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <header class="nav" id="nav"><div class="nav-in">
-  <a href="#home" class="logo">Muhire<span class="gt">.</span>Jacques</a>
+  <a href="#home" class="logo">
+    <img src="images/logo_light_version.png" alt="" class="logo-img logo-img-light" aria-hidden="true">
+    <img src="images/logo_dark_version.png" alt="" class="logo-img logo-img-dark" aria-hidden="true">
+    Muhire<span class="gt">.</span>Jacques
+  </a>
   <nav class="links" id="links"><a href="#about">About</a><a href="#work">Work</a><a href="#certificates">Certificates</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
   <a href="#contact" class="btn p cta">Get in touch</a>
   <button class="tg" id="tg" aria-label="Switch theme" aria-pressed="false">
@@ -826,10 +985,13 @@ img,svg{max-width:100%}
 
 <main>
 <!-- HERO -->
-<section class="hero" id="home"><div class="wrap hg">
+<section class="hero" id="home">
+  <!-- External pattern background -->
+  <div class="hero-pattern" aria-hidden="true"></div>
+
+  <div class="wrap hg">
   
   <div class="hero-copy hero-text-overlay">
-    <div class="pill"><span class="dot"></span> Available 4+ hours a day</div>
     <h1>Muhire <span class="gt">Jacques</span></h1>
     <div class="typed"><span id="typed"></span><span class="caret"></span></div>
     <p class="desc">Final-year Agricultural Mechanization student at the University of Rwanda. I organize data, build web apps, and work in Kinyarwanda and English, with training in AI, machine learning, and IoT.</p>
@@ -881,11 +1043,42 @@ img,svg{max-width:100%}
         <h2 style="font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 16px;">I'm Muhire Jacques,<br><span style="color:var(--accent);">Full-Stack Developer</span></h2>
         <p style="color: var(--muted); font-size: 1rem; line-height: 1.7; margin-bottom: 16px;">I am a final-year Agricultural Mechanization student at the University of Rwanda. I build full-stack web apps and IoT solutions, bridging the gap between hardware and software to solve real-world agricultural challenges.</p>
         <p style="color: var(--muted); font-size: 1rem; line-height: 1.7; margin-bottom: 24px;">I also provide professional Kinyarwanda translation and data organization services, ensuring high accuracy in every project.</p>
-        <div class="about-inline-stats" style="border-top: 1px solid var(--stroke); padding-top: 24px;">
-          <div class="a-stat"><strong data-count="10" data-suffix="+">0</strong><span>Projects</span></div>
-          <div class="a-stat"><strong data-count="10" data-suffix="+">0</strong><span>Skills</span></div>
-          <div class="a-stat"><strong>2027</strong><span>Graduation</span></div>
+
+        <div class="about-inline-stats" id="aboutStats">
+          <div class="a-stat">
+            <div class="a-stat-top">
+              <span class="a-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              </span>
+            </div>
+            <div class="a-stat-num"><span data-count="10">0</span><span class="suffix">+</span></div>
+            <div class="a-stat-label">Projects</div>
+            <span class="a-stat-bar" aria-hidden="true"></span>
+          </div>
+
+          <div class="a-stat">
+            <div class="a-stat-top">
+              <span class="a-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </span>
+            </div>
+            <div class="a-stat-num"><span data-count="10">0</span><span class="suffix">+</span></div>
+            <div class="a-stat-label">Skills</div>
+            <span class="a-stat-bar" aria-hidden="true"></span>
+          </div>
+
+          <div class="a-stat">
+            <div class="a-stat-top">
+              <span class="a-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </span>
+            </div>
+            <div class="a-stat-num">2027</div>
+            <div class="a-stat-label">Graduation</div>
+            <span class="a-stat-bar" aria-hidden="true"></span>
+          </div>
         </div>
+
         <div style="margin-top: 24px;">
           <button onclick="openCV()" class="btn p">View my CV
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -896,7 +1089,7 @@ img,svg{max-width:100%}
   </div>
 </div></section>
 
-<!-- PORTFOLIO — CLEAN IMAGE CARDS -->
+<!-- PORTFOLIO -->
 <section id="work" class="work-section">
   <div class="sh rv work-head-center">
     <span class="eb">Portfolio</span>
@@ -910,7 +1103,7 @@ img,svg{max-width:100%}
       <!-- Project 01 -->
       <article class="proj-card is-active">
         <div class="proj-media">
-          <img src="images/project-website.jpg" alt="Aspire DesignLab Website" loading="lazy">
+          <img src="images/project-website.jpeg" alt="Aspire DesignLab Website" loading="lazy">
         </div>
         <div class="proj-top">
           <span class="proj-type-overlay">Web App</span>
@@ -948,7 +1141,7 @@ img,svg{max-width:100%}
       <!-- Project 02 -->
       <article class="proj-card">
         <div class="proj-media">
-          <img src="images/project-incubator.jpg" alt="Automated Incubator" loading="lazy">
+          <img src="images/project-incubator.jpeg" alt="Automated Incubator" loading="lazy">
         </div>
         <div class="proj-top">
           <span class="proj-type-overlay">IoT</span>
@@ -986,7 +1179,7 @@ img,svg{max-width:100%}
       <!-- Project 03 -->
       <article class="proj-card">
         <div class="proj-media">
-          <img src="images/project-6.jpg" alt="Cabbage Count and Mass Detection" loading="lazy">
+          <img src="images/project-6.jpeg" alt="Cabbage Count and Mass Detection" loading="lazy">
         </div>
         <div class="proj-top">
           <span class="proj-type-overlay">AI</span>
@@ -1024,7 +1217,7 @@ img,svg{max-width:100%}
       <!-- Project 04 -->
       <article class="proj-card">
         <div class="proj-media">
-          <img src="images/gera-website.jpg" alt="Gera Website" loading="lazy">
+          <img src="images/gera-website.jpeg" alt="Gera Website" loading="lazy">
         </div>
         <div class="proj-top">
           <span class="proj-type-overlay">Web App</span>
@@ -1395,7 +1588,6 @@ img,svg{max-width:100%}
       </div>
     </div>
 
-    <!-- Formspree-powered form -->
     <form class="contact-form" id="contactForm"
           action="https://formspree.io/f/mljnzjvl"
           method="POST">
@@ -1415,7 +1607,6 @@ img,svg{max-width:100%}
         <textarea id="message" name="message" placeholder=" " required></textarea>
         <label for="message">Your Message</label>
       </div>
-      <!-- Honeypot for spam protection -->
       <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
       <button type="submit" class="btn p">
         Send Message
@@ -1438,7 +1629,7 @@ img,svg{max-width:100%}
       <div class="cv-nav-link" onclick="scrollToCV('cv-education', this)">Education</div>
       <div class="cv-nav-link" onclick="scrollToCV('cv-experience', this)">Experience</div>
       <div class="cv-nav-link" onclick="scrollToCV('cv-skills', this)">Skills</div>
-      <a href="Muhire_Jacques_CV.pdf" download class="btn p" style="margin-top: auto;">
+      <a href="Muhire_Jacques_CV_Redesigned.pdf" download class="btn p" style="margin-top: auto;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
         Download PDF
       </a>
@@ -1482,21 +1673,32 @@ img,svg{max-width:100%}
   b.addEventListener("click",function(){var o=l.classList.toggle("o");b.classList.toggle("o",o);b.setAttribute("aria-expanded",o)});
   l.addEventListener("click",function(){l.classList.remove("o");b.classList.remove("o");b.setAttribute("aria-expanded","false")});
 
+  /* Theme + favicon sync */
   var tg=document.getElementById("tg"),root=document.documentElement;
   function currentTheme(){return root.getAttribute("data-theme")==="dark"?"dark":"light"}
   function syncBtn(){tg.setAttribute("aria-pressed",currentTheme()==="dark"?"true":"false")}
-  syncBtn();
+  function syncFavicon(){
+    var isDark=currentTheme()==="dark";
+    document.querySelectorAll('link[rel="icon"]').forEach(function(link){link.remove()});
+    var link=document.createElement("link");
+    link.rel="icon";
+    link.type="image/png";
+    link.href=isDark?"images/logo_dark_version.png":"images/logo_light_version.png";
+    document.head.appendChild(link);
+  }
+  syncBtn(); syncFavicon();
   tg.addEventListener("click",function(){
     var next=currentTheme()==="dark"?"light":"dark";
     if(next==="dark"){root.setAttribute("data-theme","dark")}else{root.removeAttribute("data-theme")}
-    syncBtn();
+    syncBtn(); syncFavicon();
   });
 
-  /* HERO PARALLAX */
+  /* HERO PARALLAX + PATTERN DRIFT */
   (function(){
     var hero = document.querySelector(".hero");
     var hr = document.querySelector(".hr");
     var copy = document.querySelector(".hero-copy");
+    var pat = document.querySelector(".hero-pattern");
     if(!hero || !hr || !copy) return;
 
     setTimeout(function(){ hero.classList.add("ready"); }, 1500);
@@ -1517,6 +1719,9 @@ img,svg{max-width:100%}
         hr.style.opacity = 1 - Math.min(1, p * 1.6);
         copy.style.transform = "translateY(" + (-y * 0.55) + "px)";
         copy.style.opacity = 1 - Math.min(1, p * 2.2);
+        if(pat){
+          pat.style.transform = "translateY(" + (y * 0.12) + "px)";
+        }
         ticking = false;
       });
     }
@@ -1565,6 +1770,30 @@ img,svg{max-width:100%}
     });
   },{threshold:.5});
   document.querySelectorAll("[data-count]").forEach(function(el){countIO.observe(el)});
+
+  /* ABOUT STATS */
+  (function(){
+    var statsPanel = document.getElementById("aboutStats");
+    if(!statsPanel) return;
+
+    var statsIO = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          statsPanel.classList.add("in");
+          statsIO.unobserve(e.target);
+        }
+      });
+    }, {threshold: .35});
+    statsIO.observe(statsPanel);
+
+    if(!isTouch){
+      statsPanel.addEventListener("mousemove", function(e){
+        var r = statsPanel.getBoundingClientRect();
+        statsPanel.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        statsPanel.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+    }
+  })();
 
   var spotlightWrap=document.querySelector(".hero-spotlight-wrap");
   if(spotlightWrap && !isTouch){
@@ -1704,7 +1933,7 @@ img,svg{max-width:100%}
     render();
   })();
 
-  /* CONTACT FORM (Formspree + inline feedback) */
+  /* CONTACT FORM */
   var cf=document.getElementById("contactForm");
   var fs=document.getElementById("formStatus");
   if(cf){
